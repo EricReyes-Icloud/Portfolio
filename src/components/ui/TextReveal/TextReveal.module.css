@@ -1,0 +1,20 @@
+.root {
+  display: inline-block;
+  vertical-align: top;
+}
+
+.line {
+  display: block;
+  overflow: hidden;
+}
+
+.char {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .char {
+    will-change: auto;
+  }
+}
