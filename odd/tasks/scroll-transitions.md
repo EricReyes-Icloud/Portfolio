@@ -44,7 +44,7 @@ Check: scroll adelante y atrás en navegador.
 
 - T1 [S1-S3] inline — registrar GSAP de forma centralizada, timeline Hero con pin/scrub, pausar RAF fuera de viewport — ✅ `pnpm lint` + `pnpm build` OK
 - T2 [S4-S5] inline — sección `ProjectsIntro` con timeline propio — ✅ `pnpm lint` + `pnpm build` OK
-- T3 [S1-S5] inline — wiring en `page.tsx`, `pnpm lint` + `pnpm build`, cierre — pendiente
+- T3 [S1-S5] inline — wiring en `page.tsx`, `pnpm lint` + `pnpm build`, cierre — ✅ `pnpm lint` + `pnpm build` OK; HTML prerender contiene "PROYECTOS"
 
 Rutas declaradas: inline en las tres tareas. No hay writer trigger (sin unidades paralelas independientes de varias minutes; el cambio está acoplado al Hero recién calibrado y el parent tiene el contexto completo). No hay explorer trigger (mapa cerrado en 3 batches). No hay verification trigger (Risk: none).
 
@@ -62,4 +62,6 @@ Rutas declaradas: inline en las tres tareas. No hay writer trigger (sin unidades
 
 **2026-12-21** — T1 completado. `src/lib/gsap.ts` centraliza el registro; `TextReveal` lo consume. `HeroScrollTransition` fija el Hero con `pin` y hace scrub en dos segmentos: contenido `y: 0 → -38svh` (0–0.45) y fondo `opacity: 1 → 0` (0.45–0.75), más 0.25 de hold oscuro. `end: +=180%`, `scrub: true`, `anticipatePin: 1`. Reduced motion sets fondo en 0 sin pin. `ParticleBackground` pausa el RAF con IntersectionObserver. Verificación: `pnpm lint` OK, `pnpm build` OK. RDD assess (con `--untracked-scope=exclude`): `risk: medium`, `review_due: false`, `under_budget` → sin revisión nativa; queda pendiente hasta un commit high-risk o pedido explícito. Risk: none. ⚠️ Falta QA visual con scroll real y calibración de distancias/intensidad.
 
-**2026-12-21** — T2 completado. `ProjectsIntro` es sección aparte, pin + scrub con `end: +=120%`: fade in 0–0.3, hold 0.3–0.7, fade out 0.7–1.0 con `y: +24 → 0 → -24`. Fondo `--color-bg`, texto "PROYECTOS" centrado en `--color-text` con los mismos tokens de Geist que "Eric Reyes" (`font-weight: 600`). Reduced motion deja el texto visible sin pin. Verificación: `pnpm lint` OK, `pnpm build` OK. Risk: none. ⚠️ Falta QA visual.
+**2026-12-21** — T2 completado. `ProjectsIntro` es sección aparte, pin + scrub con `end: +=120%`: fade in 0–0.3, hold 0.3–0.7, fade out 0.7–1.0 con `y: +24 → 0 → -24`. Fondo `--color-bg`, texto "PROYECTOS" centrado en `--color-text` con los mismos tokens de Geist que "Eric Reyes" (`font-weight: 600`). Reduced motion deja el texto visible sin pin. Verificación: `pnpm lint` OK, `pnpm build` OK. RDD assess: `risk: medium`, `review_due: false`, `under_budget` → sin revisión nativa. Risk: none. ⚠️ Falta QA visual.
+
+**2026-12-21** — Cierre T3. `pnpm lint` OK; `pnpm build` OK; `.next/server/app/index.html` contiene "PROYECTOS" (SSR confirmado). Work-unit commits: `5d3e864` (Hero), `d37e132` (ProjectsIntro). Quedan fuera del cambio, sin tocar: `eslint.config.mjs`, `src/app/layout.tsx`, `src/styles/globals.css` (modificaciones previas del usuario) y el resto de archivos untracked. Sin push/PR. Risk: none. ⚠️ Pendiente: QA visual en navegador (no hay runner de browser en el proyecto) y calibración de `end` (180% / 120%), desplazamiento `-38svh` y intensidad del fade con feedback del usuario.
