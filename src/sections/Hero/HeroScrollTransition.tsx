@@ -38,14 +38,15 @@ export function HeroScrollTransition({ children }: HeroScrollTransitionProps) {
           pin: true,
           scrub: true,
           anticipatePin: 1,
-          invalidateOnRefresh: true,
         },
       });
 
+      // Content exits completely before the ambient layer starts fading.
+      // yPercent avoids re-recording start values on refresh mid-scroll.
       timeline
-        .to(content, { y: () => -window.innerHeight * 0.38, duration: 0.45 })
-        .to(background, { opacity: 0, duration: 0.3 }, 0.45)
-        .to({}, { duration: 0.25 });
+        .to(content, { yPercent: -100, duration: 0.6 })
+        .to(background, { opacity: 0, duration: 0.3 }, 0.6)
+        .to({}, { duration: 0.1 });
     }, root);
 
     return () => ctx.revert();

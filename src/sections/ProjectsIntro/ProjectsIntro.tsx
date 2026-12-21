@@ -39,10 +39,11 @@ export function ProjectsIntro() {
         },
       });
 
+      // Longer hold so the label stays readable while the user scrubs.
       timeline
-        .to(title, { opacity: 1, y: 0, duration: 0.3 })
-        .to({}, { duration: 0.4 })
-        .to(title, { opacity: 0, y: -24, duration: 0.3 });
+        .to(title, { opacity: 1, y: 0, duration: 0.2 })
+        .to({}, { duration: 0.6 })
+        .to(title, { opacity: 0, y: -24, duration: 0.2 });
     }, root);
 
     return () => ctx.revert();
