@@ -1,0 +1,320 @@
+.wrap {
+  /* Fixed frame = email (widest) + gap + arrow. Arrow stays put regardless of active pill. */
+  --carousel-arrow-gap: 2px;
+  --carousel-arrow-size: 48px;
+  --carousel-email-slot: 370px;
+  margin-top: 40px;
+  display: flex;
+  align-items: center;
+  gap: var(--carousel-arrow-gap);
+  width: min(calc(var(--carousel-email-slot) + var(--carousel-arrow-gap) + var(--carousel-arrow-size)), 100%);
+}
+
+.viewport {
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 999px;
+  transition: width 520ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.track {
+  display: flex;
+  align-items: flex-start;
+  transition: transform 520ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.slide {
+  flex: 0 0 auto;
+  display: flex;
+  justify-content: flex-start;
+  padding: 8px 4px;
+}
+
+.pill {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 64px;
+  padding: 14px 24px;
+  border-radius: 999px;
+  border: none;
+  color: #f5f5f5;
+  text-decoration: none;
+  isolation: isolate;
+  max-width: 100%;
+}
+
+.pillDark {
+  background: transparent;
+}
+
+.pillLinkedIn {
+  background: #0a7cc2;
+}
+
+.pillGithub {
+  background: #1f1c19;
+}
+
+.pillAction {
+  cursor: pointer;
+  min-width: 280px;
+  justify-content: center;
+  transition: transform 180ms ease, background-color 180ms ease;
+}
+
+.pillAction:hover {
+  transform: translateY(-1px);
+}
+
+.pillAction:focus-visible,
+.iconBtn:focus-visible,
+.arrow:focus-visible {
+  outline: 1px solid rgba(255, 255, 255, 0.8);
+  outline-offset: 4px;
+}
+
+/* Snake border SVG overlay */
+.snakeSvg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.snakePath {
+  /* dash movement is driven in SnakeBorder.tsx so the gradient travels with it */
+}
+
+.emailText {
+  font-size: 1rem;
+  letter-spacing: 0.01em;
+  color: rgba(245, 245, 245, 0.92);
+  white-space: nowrap;
+  position: relative;
+  z-index: 1;
+}
+
+.emailActions {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: 6px;
+  position: relative;
+  z-index: 1;
+}
+
+.iconBtn {
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 138, 42, 0.7);
+  background: rgba(255, 138, 42, 0.1);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  transition: background-color 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+  box-shadow: 0 0 10px rgba(255, 138, 42, 0.2);
+  flex-shrink: 0;
+  text-decoration: none;
+}
+
+.iconBtn:hover {
+  background: rgba(255, 138, 42, 0.22);
+  transform: translateY(-1px);
+}
+
+.iconImg {
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+  filter: brightness(0) saturate(100%) invert(67%) sepia(61%) saturate(2069%) hue-rotate(339deg) brightness(101%) contrast(101%);
+}
+
+.brandIcon {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+  flex-shrink: 0;
+  position: relative;
+  z-index: 1;
+}
+
+.pillLabel {
+  font-size: 1.05rem;
+  font-weight: 500;
+  color: #ffffff;
+  white-space: nowrap;
+  position: relative;
+  z-index: 1;
+}
+
+/* Arrows */
+.arrow {
+  width: var(--carousel-arrow-size);
+  height: var(--carousel-arrow-size);
+  border-radius: 999px;
+  border: 1px solid currentColor;
+  background: rgba(0, 0, 0, 0.25);
+  color: #ff8a2a;
+  font-size: 1.4rem;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  flex-shrink: 0;
+  margin-left: auto;
+  opacity: 0;
+  transform: scale(0.96);
+  filter: brightness(1);
+  transition: opacity 420ms ease, transform 220ms ease, color 220ms ease, box-shadow 220ms ease, border-color 220ms ease, filter 220ms ease;
+  pointer-events: auto;
+}
+
+.arrowsOrange {
+  color: #ff8a2a;
+  border-color: rgba(255, 138, 42, 0.8);
+  text-shadow: 0 0 10px rgba(255, 138, 42, 0.9), 0 0 22px rgba(255, 138, 42, 0.5);
+  box-shadow: 0 0 14px rgba(255, 138, 42, 0.28), inset 0 0 10px rgba(255, 138, 42, 0.1);
+}
+
+.arrowsWhite {
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.85);
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.9), 0 0 22px rgba(255, 255, 255, 0.45);
+  box-shadow: 0 0 14px rgba(255, 255, 255, 0.22), inset 0 0 10px rgba(255, 255, 255, 0.08);
+}
+
+/* Flash on auto-change: sudden appear then smooth fade */
+.arrowFlash {
+  animation: arrow-flash 1.6s ease forwards;
+}
+
+/* Hover: same entrance, but remains visible while cursor is over the fixed slot */
+.arrowHover {
+  opacity: 1;
+  transform: scale(1);
+  filter: brightness(1.15);
+  animation: arrow-flash-enter 260ms ease;
+}
+
+@keyframes arrow-flash-enter {
+  0% {
+    opacity: 0;
+    transform: scale(0.92);
+    filter: brightness(1.8);
+  }
+  40% {
+    opacity: 1;
+    transform: scale(1.04);
+    filter: brightness(1.7);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+    filter: brightness(1.15);
+  }
+}
+
+@keyframes arrow-flash {
+  0% {
+    opacity: 0;
+    transform: scale(0.92);
+    filter: brightness(1.8);
+  }
+  6% {
+    opacity: 1;
+    transform: scale(1.04);
+    filter: brightness(1.7);
+  }
+  18% {
+    opacity: 1;
+    transform: scale(1);
+    filter: brightness(1.15);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.98);
+    filter: brightness(1);
+  }
+}
+
+@media (max-width: 900px) {
+  .wrap {
+    width: 100%;
+    gap: 8px;
+    max-width: 100%;
+  }
+  .viewport {
+    flex: 1 1 auto;
+    width: auto;
+  }
+  .slide {
+    min-width: 100%;
+    flex: 0 0 100%;
+  }
+  .pill {
+    min-height: 58px;
+    padding: 12px 18px;
+    gap: 10px;
+  }
+  .emailText {
+    font-size: 0.9rem;
+  }
+  .pillAction {
+    min-width: 220px;
+  }
+}
+
+@media (max-width: 640px) {
+  .wrap {
+    gap: 8px;
+  }
+  .arrow {
+    width: 40px;
+    height: 40px;
+    font-size: 1.2rem;
+  }
+  .pill {
+    flex-wrap: wrap;
+    justify-content: center;
+    border-radius: 28px;
+    padding: 14px 16px;
+  }
+  .emailText {
+    white-space: normal;
+    text-align: center;
+    word-break: break-word;
+    font-size: 0.84rem;
+  }
+  .emailActions {
+    margin-left: 0;
+  }
+  .pillAction {
+    min-width: 0;
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .snakePath,
+  .track,
+  .arrow,
+  .arrowFlash,
+  .arrowHover {
+    animation: none !important;
+    transition: none !important;
+  }
+  .arrowFlash,
+  .arrowHover {
+    opacity: 1;
+  }
+}
